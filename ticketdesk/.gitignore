@@ -1,0 +1,8 @@
+TicketDesk-Project-Documents/
+New-*
+ticketdesk/.metadata/
+.DS_Store
+ticketdesk-dbschema.sql
+ticketdesk-seed-users.sql
+ticketdesk-complete-schema.sql
+ticketdesk-schema-migration-v2.sql

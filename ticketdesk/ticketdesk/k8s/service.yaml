@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ticketdesk-service
+  namespace: ${NAMESPACE}
+  labels:
+    app: ticketdesk
+spec:
+  type: ClusterIP
+  selector:
+    app: ticketdesk
+  ports:
+    - port: 80
+      targetPort: 8080
