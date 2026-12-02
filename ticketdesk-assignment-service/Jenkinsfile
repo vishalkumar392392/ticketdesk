@@ -70,7 +70,7 @@ pipeline {
 
         PATH = "/opt/maven/bin:$PATH"
 
-        AWS_ACCOUNT_ID = "735235878184"
+        AWS_ACCOUNT_ID = "678745734823"
         AWS_REGION     = "us-east-2"
 
         /*

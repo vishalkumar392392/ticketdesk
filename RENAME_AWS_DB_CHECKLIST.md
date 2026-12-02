@@ -46,11 +46,11 @@ rename them yourself → `ticketdesk-dbschema.sql`, `ticketdesk-seed-users.sql`,
 
 ## 3. Kafka — new topics and consumer group
 
-| Old                                  | New                                   |
-| ------------------------------------ | ------------------------------------- |
-| `pulsedesk.ticket-events`            | `ticketdesk.ticket-events`            |
-| `pulsedesk.asset-events`             | `ticketdesk.asset-events`             |
-| `pulsedesk.ticket-events-dlt`        | `ticketdesk.ticket-events-dlt`        |
+| Old                                       | New                                  |
+| ----------------------------------------- | ------------------------------------ |
+| `pulsedesk.ticket-events`                 | `ticketdesk.ticket-events`           |
+| `pulsedesk.asset-events`                  | `ticketdesk.asset-events`            |
+| `pulsedesk.ticket-events-dlt`             | `ticketdesk.ticket-events-dlt`       |
 | group `pulsedesk-ticket-assignment-group` | `ticketdesk-ticket-assignment-group` |
 
 The producer's `NewTopic` beans create the new topics on startup. Unconsumed
@@ -69,7 +69,7 @@ Jenkins `IMAGE_NAME` defaults now point to new ECR repositories — create them:
 - API host `api-pulsedesk.vishalpalla.com` → `api-ticketdesk.vishalpalla.com`
   (used in `k8s/ingress.yaml`, assignment-service properties, UI Jenkinsfile, `.env.development`).
 - ACM certificate in `ingress.yaml`
-  (`arn:aws:acm:us-east-2:735235878184:certificate/f16753fa-...`) must cover the new
+  (`arn:aws:acm:us-east-2:678745734823:certificate/f16753fa-...`) must cover the new
   hostname — request/validate a new cert (or a `*.vishalpalla.com` wildcard) and
   update the ARN in `ticketdesk/ticketdesk/k8s/ingress.yaml`.
 - The ingress `alb.ingress.kubernetes.io/group.name` changed `pulsedesk` → `ticketdesk`,
