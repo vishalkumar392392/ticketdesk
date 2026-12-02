@@ -24,7 +24,7 @@ export const ReportRangeSelector = ({
     `Last ${value}d`;
 
   return (
-    <div className="relative min-w-0 flex-1">
+    <div className="relative w-full min-w-0 sm:flex-1">
       <button
         type="button"
         className="flex w-full items-center gap-2 rounded-xl border border-gray-300 px-4 py-3 text-left hover:bg-gray-50"

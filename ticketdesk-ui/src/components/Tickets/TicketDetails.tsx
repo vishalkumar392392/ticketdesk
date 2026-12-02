@@ -179,7 +179,7 @@ export const TicketDetails = () => {
 
   if (!isValidTicketId) {
     return (
-      <section className="rounded-xl border border-gray-300 p-6">
+      <section className="rounded-xl border border-gray-300 p-4 sm:p-6">
         <h1 className="text-xl font-bold">Invalid ticket</h1>
         <Link to="/tickets" className="text-blaze-haze-700 mt-3 inline-block">
           ← Back to Tickets
@@ -194,7 +194,7 @@ export const TicketDetails = () => {
 
   if (isTicketError || !ticket) {
     return (
-      <section className="rounded-xl border border-red-200 bg-red-50 p-6">
+      <section className="rounded-xl border border-red-200 bg-red-50 p-4 sm:p-6">
         <h1 className="text-xl font-bold text-red-800">
           Unable to load this ticket
         </h1>
@@ -221,7 +221,7 @@ export const TicketDetails = () => {
   }
 
   return (
-    <main className="space-y-7 pb-8">
+    <main className="space-y-6 pb-8 sm:space-y-7">
       <Link
         to="/tickets"
         className="inline-flex items-center text-gray-600 hover:text-gray-900"
@@ -230,7 +230,7 @@ export const TicketDetails = () => {
       </Link>
 
       <section>
-        <h1 className="text-2xl font-bold">
+        <h1 className="text-xl font-bold wrap-break-word sm:text-2xl">
           <span className="text-gray-600">#{ticket.id}</span> — {ticket.title}
         </h1>
 
@@ -278,7 +278,7 @@ export const TicketDetails = () => {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-end gap-x-10 gap-y-4">
+        <div className="mt-6 flex flex-col gap-4 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-end sm:gap-x-10">
           <p>
             Requester:{" "}
             <strong>
@@ -287,7 +287,7 @@ export const TicketDetails = () => {
                 : `User #${ticket.requesterId ?? "—"}`}
             </strong>
           </p>
-          <label className="block">
+          <label className="block w-full sm:w-auto">
             <span className="mb-1 block">Assignee:</span>
             {canManage ? (
               <select
@@ -296,7 +296,7 @@ export const TicketDetails = () => {
                 disabled={
                   isLoadingAssignees || isAssigneesError || isUpdatingAssignee
                 }
-                className="focus:border-blaze-haze-600 focus:ring-blaze-haze-200 min-w-56 rounded-xl border border-gray-300 bg-white px-4 py-2 outline-none focus:ring-2 disabled:bg-gray-100"
+                className="focus:border-blaze-haze-600 focus:ring-blaze-haze-200 w-full rounded-xl border border-gray-300 bg-white px-4 py-2 outline-none focus:ring-2 disabled:bg-gray-100 sm:w-auto sm:min-w-56"
               >
                 <option value="">Unassigned</option>
                 {assignees.map((assignee) => (
@@ -327,16 +327,16 @@ export const TicketDetails = () => {
         )}
       </section>
 
-      <section className="rounded-2xl border border-gray-300 p-7">
+      <section className="rounded-2xl border border-gray-300 p-4 sm:p-7">
         <h2 className="text-lg font-bold tracking-wider text-gray-600">
           DESCRIPTION
         </h2>
-        <p className="mt-5 text-lg leading-7 whitespace-pre-wrap">
+        <p className="mt-4 leading-7 wrap-break-word whitespace-pre-wrap sm:mt-5 sm:text-lg">
           {ticket.description}
         </p>
       </section>
 
-      <section className="rounded-2xl border border-gray-300 p-7">
+      <section className="rounded-2xl border border-gray-300 p-4 sm:p-7">
         <h2 className="text-lg font-bold tracking-wider text-gray-600">
           COMMENTS ({comments.length})
         </h2>
@@ -381,7 +381,7 @@ export const TicketDetails = () => {
                     · {formatRelativeTime(comment.createdAt)}
                   </span>
                 </p>
-                <p className="mt-1 text-lg whitespace-pre-wrap">
+                <p className="mt-1 wrap-break-word whitespace-pre-wrap sm:text-lg">
                   {comment.body}
                 </p>
               </article>
@@ -392,7 +392,7 @@ export const TicketDetails = () => {
 
       <form
         onSubmit={handleSubmit(submitComment)}
-        className="flex items-start gap-3"
+        className="flex flex-col gap-3 sm:flex-row sm:items-start"
       >
         <div className="grow">
           <input
@@ -418,7 +418,7 @@ export const TicketDetails = () => {
         <button
           type="submit"
           disabled={isPostingComment}
-          className="bg-blaze-haze-700 hover:bg-blaze-haze-600 cursor-pointer rounded-xl px-5 py-3 font-semibold text-white disabled:cursor-wait disabled:opacity-60"
+          className="bg-blaze-haze-700 hover:bg-blaze-haze-600 shrink-0 cursor-pointer rounded-xl px-5 py-3 font-semibold text-white disabled:cursor-wait disabled:opacity-60"
         >
           {isPostingComment ? "Posting…" : "Post"}
         </button>

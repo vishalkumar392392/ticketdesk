@@ -97,18 +97,21 @@ export const Tickets = () => {
   const tickets: Ticket[] = data?.content || [];
   const navigate = useNavigate();
   return (
-    <div>
-      <TicketStatusDropdown setPage={setPage} setStatus={setStatus} />
-      <TicketPriorityDropdown setPage={setPage} setPriority={setPriority} />
-      <div className="flex justify-end">
+    <div className="pb-8">
+      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="w-full sm:w-56">
+          <TicketStatusDropdown setPage={setPage} setStatus={setStatus} />
+        </div>
+        <div className="w-full sm:w-56">
+          <TicketPriorityDropdown setPage={setPage} setPriority={setPriority} />
+        </div>
         <button
           onClick={() => navigate("/tickets/create")}
-          className="bg-ticketdesk-green disabled:bg-ticketdesk-green mt-9 cursor-pointer rounded px-2 py-1 text-white"
+          className="bg-ticketdesk-green disabled:bg-ticketdesk-green cursor-pointer rounded px-3 py-2 text-white sm:ml-auto"
         >
           + New Ticket
         </button>
       </div>
-      <br />
       <DataGrid
         columns={visibleColumns}
         data={tickets}

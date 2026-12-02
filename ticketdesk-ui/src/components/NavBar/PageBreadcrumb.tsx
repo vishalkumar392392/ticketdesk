@@ -41,19 +41,19 @@ export const PageBreadcrumb = () => {
   const sectionLabel = getSegmentLabel(segments[0]);
 
   return (
-    <div className="flex items-center gap-3">
-      <div className="bg-blaze-haze-200 text-ticketdesk-green ring-blaze-haze-200 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xl shadow-sm ring-1">
+    <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+      <div className="bg-blaze-haze-200 text-ticketdesk-green ring-blaze-haze-200 hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xl shadow-sm ring-1 sm:flex">
         {ROUTES[sectionLabel] ?? (
           <span className="bg-ticketdesk-green h-3 w-3 rounded-sm" />
         )}
       </div>
 
       <div className="min-w-0">
-        <p className="text-blaze-haze-700 mb-0.5 text-[0.65rem] font-bold tracking-[0.18em] uppercase">
+        <p className="text-blaze-haze-700 mb-0.5 hidden truncate text-[0.65rem] font-bold tracking-[0.18em] uppercase sm:block">
           {PAGE_CONTEXT[currentSegment] ?? "TicketDesk workspace"}
         </p>
         <nav aria-label="Breadcrumb">
-          <ol className="flex items-center gap-1.5 text-xl leading-tight font-semibold">
+          <ol className="flex flex-wrap items-center gap-x-1.5 text-lg leading-tight font-semibold sm:text-xl">
             {segments.map((segment, index) => {
               const isCurrentPage = index === segments.length - 1;
               const route = `/${segments.slice(0, index + 1).join("/")}`;

@@ -105,7 +105,7 @@ export const CreateAssetModal = ({
       }}
     >
       <section
-        className="max-h-[calc(100vh-2rem)] w-full max-w-xl overflow-y-auto rounded-2xl border border-gray-300 bg-white p-8 shadow-2xl"
+        className="max-h-[calc(100dvh-2rem)] w-full max-w-xl overflow-y-auto rounded-2xl border border-gray-300 bg-white p-5 shadow-2xl sm:p-8"
         role="dialog"
         aria-modal="true"
         aria-labelledby="create-asset-title"

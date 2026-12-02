@@ -10,7 +10,7 @@ export const ReportMetricCard = ({
   valueClassName = "text-gray-900",
 }: ReportMetricCardProps) => {
   return (
-    <section className="min-h-36 rounded-xl border border-gray-300 px-6 py-5">
+    <section className="min-h-32 rounded-xl border border-gray-300 px-4 py-4 sm:min-h-36 sm:px-6 sm:py-5">
       <h2 className="text-sm font-medium tracking-widest text-gray-600 uppercase">
         {label}
       </h2>

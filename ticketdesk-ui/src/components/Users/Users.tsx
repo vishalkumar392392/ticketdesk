@@ -96,7 +96,7 @@ export const Users = () => {
   const userColumns = getUserColumns(setEditingUser);
 
   return (
-    <div>
+    <div className="pb-8">
       {editingUser && (
         <EditUserModal
           user={editingUser}
@@ -121,8 +121,8 @@ export const Users = () => {
           {titleCase(createdUserName)} was created successfully.
         </div>
       )}
-      <div className="mb-5 flex items-center justify-between gap-4">
-        <form className="min-w-0 flex-1">
+      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <form className="w-full sm:w-56">
           <DropDown
             data={isOpen}
             setData={setIsOpen}
@@ -139,7 +139,7 @@ export const Users = () => {
             setCreatedUserName("");
             setIsCreateUserOpen(true);
           }}
-          className="bg-blaze-haze-700 hover:bg-blaze-haze-600 inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-xl px-4 py-2 font-semibold text-white shadow-sm transition-colors"
+          className="bg-blaze-haze-700 hover:bg-blaze-haze-600 inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2 font-semibold text-white shadow-sm transition-colors"
         >
           <IoAdd aria-hidden="true" fontSize={20} />
           Add user

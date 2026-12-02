@@ -20,8 +20,8 @@ export const ReportBarCard = ({
   const largestValue = Math.max(...items.map((item) => item.value), 1);
 
   return (
-    <section className="min-h-64 rounded-xl border border-gray-300 p-6">
-      <h2 className="text-lg font-semibold tracking-widest text-gray-600 uppercase">
+    <section className="min-h-64 min-w-0 rounded-xl border border-gray-300 p-4 sm:p-6">
+      <h2 className="text-base font-semibold tracking-widest text-gray-600 uppercase sm:text-lg">
         {title}
       </h2>
 
@@ -36,7 +36,7 @@ export const ReportBarCard = ({
             return (
               <div
                 key={label}
-                className="grid grid-cols-[7.5rem_minmax(0,1fr)_2rem] items-center gap-4"
+                className="grid grid-cols-[5.5rem_minmax(0,1fr)_2rem] items-center gap-3 sm:grid-cols-[7.5rem_minmax(0,1fr)_2rem] sm:gap-4"
               >
                 <span className="truncate text-gray-600" title={label}>
                   {label}

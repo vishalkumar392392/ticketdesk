@@ -1,2 +1,5 @@
 # Deployment screenshots (local reference only)
 /Deployment-Screenshots/
+
+# Playwright MCP output
+/.playwright-mcp/

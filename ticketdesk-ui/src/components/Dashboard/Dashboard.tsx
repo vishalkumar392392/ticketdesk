@@ -53,11 +53,13 @@ const DashboardMetric = ({
   title,
 }: DashboardMetricProps) => (
   <div
-    className="rounded-xl border border-gray-300 px-4 pt-3 pb-4"
+    className="min-w-0 rounded-xl border border-gray-300 px-3 pt-3 pb-4 sm:px-4"
     title={title}
   >
-    <div className="text-gray-600">{label}</div>
-    <div className={`py-2 text-3xl font-light ${valueClassName}`}>{value}</div>
+    <div className="truncate text-sm text-gray-600 sm:text-base">{label}</div>
+    <div className={`py-2 text-2xl font-light sm:text-3xl ${valueClassName}`}>
+      {value}
+    </div>
   </div>
 );
 
@@ -145,7 +147,7 @@ export default function Dashboard() {
       ];
 
   return (
-    <div>
+    <div className="pb-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="text-ticketdesk-green text-xl font-bold">
@@ -163,7 +165,7 @@ export default function Dashboard() {
         )}
       </div>
 
-      <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4 xl:grid-cols-4">
         {metrics.map((metric) => (
           <DashboardMetric key={metric.label} {...metric} />
         ))}
@@ -179,9 +181,11 @@ export default function Dashboard() {
                 key={row.id}
                 to={`/tickets/${row.id}`}
                 aria-label={`Open ticket ${row.id}: ${row.title}`}
-                className="group my-1 flex items-center gap-5 rounded-lg border-b border-gray-300 px-2 py-3 transition-colors hover:bg-gray-50 focus-visible:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-teal-700"
+                className="group my-1 flex items-center gap-3 rounded-lg border-b border-gray-300 px-2 py-3 transition-colors hover:bg-gray-50 focus-visible:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-teal-700 sm:gap-5"
               >
-                <span className="w-12 shrink-0 text-gray-500">#{row.id}</span>
+                <span className="w-10 shrink-0 text-gray-500 sm:w-12">
+                  #{row.id}
+                </span>
                 <span className="min-w-0 flex-1 truncate font-light">
                   {row.title}
                 </span>
@@ -190,7 +194,7 @@ export default function Dashboard() {
                     className={`size-2 shrink-0 rounded-full ${priorityStyle(row.priority)}`}
                     aria-hidden="true"
                   />
-                  <span className="font-light text-gray-700">
+                  <span className="hidden font-light text-gray-700 sm:inline">
                     {titleCase(row.priority)}
                   </span>
                 </span>
@@ -199,15 +203,13 @@ export default function Dashboard() {
                 </span>
                 <GoChevronRight
                   aria-hidden="true"
-                  className="shrink-0 text-xl text-gray-400 transition-transform group-hover:translate-x-0.5 group-hover:text-teal-700"
+                  className="hidden shrink-0 text-xl text-gray-400 transition-transform group-hover:translate-x-0.5 group-hover:text-teal-700 sm:block"
                 />
               </Link>
             ))
           ) : (
             <div className="flex min-h-48 flex-col items-center justify-center px-4 text-center">
-              <p className="text-gray-500">
-                {emptyTicketsMessage}
-              </p>
+              <p className="text-gray-500">{emptyTicketsMessage}</p>
               {isEmployee && (
                 <Link
                   to="/tickets/create"
@@ -228,13 +230,13 @@ export default function Dashboard() {
           </div>
         </div>
         {isEmployee ? (
-          <section className="h-full min-w-0 rounded-xl border border-gray-300 p-6">
+          <section className="h-full min-w-0 rounded-xl border border-gray-300 p-4 sm:p-6">
             <h2 className="text-lg font-semibold tracking-wider text-gray-600">
               NEED SUPPORT?
             </h2>
             <p className="mt-5 leading-7 text-gray-600">
-              Create a support ticket and follow its progress here. You will
-              see only the requests created from your account.
+              Create a support ticket and follow its progress here. You will see
+              only the requests created from your account.
             </p>
             <Link
               to="/tickets/create"

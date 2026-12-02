@@ -28,7 +28,7 @@ export const AssetTypeDropdown = ({ setType }: AssetTypeDropdownProps) => {
     },
   });
   return (
-    <div className="my-2">
+    <div>
       <form>
         <DropDown
           data={isOpen}

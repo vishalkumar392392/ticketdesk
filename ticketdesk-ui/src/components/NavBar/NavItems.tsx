@@ -25,7 +25,7 @@ export const NavItems = ({
   };
 
   const itemClassName = (isActive: boolean) =>
-    `flex w-full cursor-pointer items-center gap-1.5 rounded-sm py-1 text-left sm:py-2 ${
+    `flex w-full cursor-pointer items-center gap-1.5 rounded-sm px-2 py-2 text-left ${
       isActive
         ? "bg-blaze-haze-200 underline underline-offset-2"
         : "hover:bg-gray-100"

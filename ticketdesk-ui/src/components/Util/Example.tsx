@@ -35,7 +35,7 @@ export default function UserForm() {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="mx-auto mt-10 flex w-96 flex-col gap-4 rounded-lg border p-6"
+      className="mx-auto mt-10 flex w-full max-w-96 flex-col gap-4 rounded-lg border p-6"
     >
       <h2 className="text-xl font-semibold">React Hook Form Example</h2>
 

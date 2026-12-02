@@ -1,20 +1,18 @@
 import { RxHamburgerMenu } from "react-icons/rx";
 
 type HamburgerMenuProps = {
-  setIsHamburgerMenuClicked: (x: boolean) => void;
-  isHamburgerMenuClicked: boolean;
+  onClick: () => void;
 };
 
-export const HamburgerMenu = ({
-  setIsHamburgerMenuClicked,
-  isHamburgerMenuClicked,
-}: HamburgerMenuProps) => {
+export const HamburgerMenu = ({ onClick }: HamburgerMenuProps) => {
   return (
-    <button className="cursor-pointer rounded-lg p-2 hover:bg-gray-100 focus:ring-2 focus:ring-gray-200">
-      <RxHamburgerMenu
-        onClick={() => setIsHamburgerMenuClicked(!isHamburgerMenuClicked)}
-        size={25}
-      />
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label="Open navigation"
+      className="cursor-pointer rounded-lg p-2 hover:bg-gray-100 focus:ring-2 focus:ring-gray-200"
+    >
+      <RxHamburgerMenu size={22} />
     </button>
   );
 };

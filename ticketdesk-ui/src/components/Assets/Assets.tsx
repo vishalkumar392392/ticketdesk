@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { IoAdd } from "react-icons/io5";
 import {
   type Asset,
@@ -58,6 +58,7 @@ export const Assets = () => {
   const [isCreateAssetOpen, setIsCreateAssetOpen] = useState(false);
   const [createdAssetTag, setCreatedAssetTag] = useState("");
   const [selectedAssetId, setSelectedAssetId] = useState<number>();
+  const detailsRef = useRef<HTMLDivElement>(null);
   const { data } = useGetAllAssetsQuery({
     status: status,
     type: type,
@@ -85,22 +86,25 @@ export const Assets = () => {
           {createdAssetTag.toUpperCase()} was added to the inventory.
         </div>
       )}
-      <div className="mb-4 flex justify-end">
+      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="w-full sm:w-56">
+          <AssetTypeDropdown setType={setType} />
+        </div>
+        <div className="w-full sm:w-56">
+          <AssetStatusDropdown setStatus={setStatus} />
+        </div>
         <button
           type="button"
           onClick={() => {
             setCreatedAssetTag("");
             setIsCreateAssetOpen(true);
           }}
-          className="bg-blaze-haze-700 hover:bg-blaze-haze-600 inline-flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2 font-semibold text-white shadow-sm transition-colors"
+          className="bg-blaze-haze-700 hover:bg-blaze-haze-600 inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2 font-semibold text-white shadow-sm transition-colors sm:ml-auto"
         >
           <IoAdd aria-hidden="true" fontSize={20} />
           Add asset
         </button>
       </div>
-      <AssetTypeDropdown setType={setType} />
-      <AssetStatusDropdown setStatus={setStatus} />
-      <br />
       <div
         className={
           selectedAsset
@@ -114,15 +118,25 @@ export const Assets = () => {
             data={assets}
             rowKey="id"
             selectedRowKey={selectedAssetId}
-            onRowClick={(asset) => setSelectedAssetId(asset.id)}
+            onRowClick={(asset) => {
+              setSelectedAssetId(asset.id);
+              // Below lg the details panel sits under the table, so bring it into view
+              if (window.matchMedia("(max-width: 1023px)").matches) {
+                requestAnimationFrame(() =>
+                  detailsRef.current?.scrollIntoView({ behavior: "smooth" }),
+                );
+              }
+            }}
             scrollHeight="32rem"
           />
         </div>
         {selectedAsset && (
-          <AssetDetails
-            key={`${selectedAsset.id}-${selectedAsset.assignedToId ?? "unassigned"}`}
-            asset={selectedAsset}
-          />
+          <div ref={detailsRef} className="min-w-0 scroll-mt-4">
+            <AssetDetails
+              key={`${selectedAsset.id}-${selectedAsset.assignedToId ?? "unassigned"}`}
+              asset={selectedAsset}
+            />
+          </div>
         )}
       </div>
     </div>

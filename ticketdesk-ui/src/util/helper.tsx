@@ -60,7 +60,7 @@ export const getBrowserStorage = () => {
 
 export const statusStyle = (status: string) => {
   const baseStyle =
-    "inline-flex items-center rounded-full px-3 py-1 text-sm font-semibold";
+    "inline-flex items-center whitespace-nowrap rounded-full px-3 py-1 text-sm font-semibold";
 
   switch (status) {
     case "OPEN":

@@ -122,9 +122,9 @@ export const NotificationBell = () => {
         <div
           role="menu"
           aria-label="Notifications"
-          className="absolute right-0 z-40 mt-3 w-96 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-xl"
+          className="fixed inset-x-4 top-20 z-40 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-xl sm:absolute sm:inset-x-auto sm:top-auto sm:right-0 sm:mt-3 sm:w-96 sm:max-w-[calc(100vw-2rem)]"
         >
-          <div className="flex items-center justify-between border-b border-gray-200 px-5 py-4">
+          <div className="flex items-center justify-between gap-3 border-b border-gray-200 px-4 py-4 sm:px-5">
             <div>
               <h2 className="font-bold text-gray-900">Notifications</h2>
               <p className="text-sm text-gray-500">
@@ -146,7 +146,7 @@ export const NotificationBell = () => {
             )}
           </div>
 
-          <div className="max-h-96 overflow-y-auto">
+          <div className="max-h-[60dvh] overflow-y-auto sm:max-h-96">
             {isLoading && (
               <p className="px-5 py-8 text-center text-gray-500">
                 Loading notifications…

@@ -1,5 +1,6 @@
 export const assetStatusStyle = (status?: string) => {
-  const baseStyle = "inline-flex rounded-full px-3 py-1 text-sm font-semibold";
+  const baseStyle =
+    "inline-flex whitespace-nowrap rounded-full px-3 py-1 text-sm font-semibold";
 
   switch (status?.replaceAll(" ", "_").toUpperCase()) {
     case "IN_USE":

@@ -19,7 +19,7 @@ export const TicketFormReview = ({ control }: TicketFormReviewProps) => {
       </div>
 
       <div className="flex flex-col gap-2">
-        <div className="flex justify-between">
+        <div className="flex justify-between gap-4">
           <div className="text-gray-600">Title</div>
           <div className="min-w-0 text-right wrap-break-word">{title}</div>
         </div>
@@ -41,7 +41,7 @@ export const TicketFormReview = ({ control }: TicketFormReviewProps) => {
           {asset.searchText}
         </div>
       ))}
-      <div className="mt-4 flex justify-center text-gray-600">
+      <div className="mt-4 flex justify-center text-center text-gray-600">
         <Controller
           name="acceptTerms"
           control={control}

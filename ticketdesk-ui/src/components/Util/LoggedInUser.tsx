@@ -29,11 +29,11 @@ export const LoggedInUser = () => {
 
   return (
     <div>
-      <div className="flex items-center gap-4 rounded-4xl border-2 border-gray-300 px-3 py-1">
+      <div className="flex items-center gap-3 rounded-4xl border-2 border-gray-300 p-1 sm:px-3 sm:py-1">
         <div className="bg-blaze-haze-200 rounded-full p-1.5 text-sm font-bold">
           {getIntials(user.name)}
         </div>
-        <div className="flex flex-col">
+        <div className="hidden flex-col whitespace-nowrap sm:flex">
           <div className="text-md font-bold">{formatName(user.name)}</div>
           <div className="text-sm text-gray-500">{titleCase(user.role)}</div>
         </div>

@@ -133,7 +133,7 @@ export function DataGrid<T extends object>({
                     i === resolvedColumns.length - 1 ? "rounded-tr-lg" : ""
                   } ${col.sortable ? "cursor-pointer select-none" : ""}`}
                 >
-                  <span className="flex items-center gap-1 text-gray-500">
+                  <span className="flex items-center gap-1 whitespace-nowrap text-gray-500">
                     {col.header}
                     {col.sortable &&
                       (sortState.key === String(col.key) &&
@@ -204,7 +204,7 @@ export function DataGrid<T extends object>({
       </div>
 
       {shouldShowPagination && pagination && (
-        <div className="my-4 flex items-center justify-center gap-4">
+        <div className="my-4 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           <div
             className={`rounded-md border border-gray-300 ${
               pagination.page - 1 < 0
@@ -222,7 +222,7 @@ export function DataGrid<T extends object>({
             />
           </div>
 
-          <span className="text-gray-600">
+          <span className="whitespace-nowrap text-gray-600">
             Page {pagination.page + 1} of {pagination.totalPages}
           </span>
 
@@ -243,7 +243,7 @@ export function DataGrid<T extends object>({
             />
           </div>
 
-          <div className="text-gray-600">
+          <div className="whitespace-nowrap text-gray-600">
             Rows:{" "}
             <TableDropDown
               options={pagination.pageSizeOptions ?? ["10", "20", "30"]}
